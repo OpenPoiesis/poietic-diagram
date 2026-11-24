@@ -4,9 +4,9 @@ import PoieticCore
 
 let DiagramTestNotation = Notation(
     pictograms: [Notation.ReplacementPictogram],
-    defaultPictogram: Notation.ReplacementPictogram,
+    defaultPictogramName: Notation.ReplacementPictogram.name,
     connectorGlyphs: [Notation.ReplacementConnectorGlyph],
-    defaultConnectorGlyph: Notation.ReplacementConnectorGlyph
+    defaultConnectorGlyphName: Notation.ReplacementConnectorGlyph.name
 )
 
 @Suite struct DiagramPresentationBuilderTests {
