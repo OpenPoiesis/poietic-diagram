@@ -40,7 +40,7 @@ public struct TraitsToDiagramObjectsSystem: System {
         }
     }
     
-    public static func updateBlock(object: ObjectSnapshot,
+    public static func updateBlock(object: ObjectVersion,
                             notation: Notation,
                             in world: World)
     {
