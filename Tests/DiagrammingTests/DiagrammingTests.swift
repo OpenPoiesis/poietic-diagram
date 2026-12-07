@@ -23,10 +23,10 @@ let DiagramTestNotation = Notation(
 
         self.design = Design(metamodel: Metamodel())
         
-        let trans = design.createPlane()
+        let trans = design.createVersion()
         let plane = try design.accept(trans)
         
-        self.world = World(plane: plane)
+        self.world = World(version: plane)
         
         // Set up notation
         //        world.setSingleton(DiagramTestNotation)

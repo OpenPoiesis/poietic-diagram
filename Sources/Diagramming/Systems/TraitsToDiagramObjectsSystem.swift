@@ -27,15 +27,15 @@ public struct TraitsToDiagramObjectsSystem: System {
         .after(VisualMetadataSystem.self),
     ]
     public static func update(_ world: World) throws (InternalSystemError) {
-        guard let frame = world.plane else { return }
+        guard let composite = world.version else { return }
         let notation: Notation = world.singleton() ?? Notation.DefaultNotation
 
-        for object in frame.filter(trait: DiagramDomain.Traits.DiagramBlock) {
+        for object in composite.filter(trait: DiagramDomain.Traits.DiagramBlock) {
             updateBlock(object: object, notation: notation, in: world)
         }
         
-        for object in frame.filter(trait: DiagramDomain.Traits.DiagramConnector) {
-            guard let edge = DesignObjectEdge(object, in: frame) else { continue }
+        for object in composite.filter(trait: DiagramDomain.Traits.DiagramConnector) {
+            guard let edge = DesignObjectEdge(object, in: composite) else { continue }
             updateConnector(edge: edge, notation: notation, in: world)
         }
     }
@@ -44,7 +44,7 @@ public struct TraitsToDiagramObjectsSystem: System {
                             notation: Notation,
                             in world: World)
     {
-        guard let plane = world.plane,
+        guard let composite = world.version,
               let entity = world.entity(object.objectID)
         else { return }
        
@@ -56,7 +56,7 @@ public struct TraitsToDiagramObjectsSystem: System {
             accentColor = nil
         }
 
-        let pictogram = notation.pictogram(for: object, in: plane)
+        let pictogram = notation.pictogram(for: object, in: composite)
         let block = DiagramBlock(
             position: object.position ?? .zero,
             pictogram: pictogram,
@@ -75,7 +75,7 @@ public struct TraitsToDiagramObjectsSystem: System {
                                 notation: Notation,
                                 in world: World)
     {
-        guard let plane = world.plane,
+        guard let composite = world.version,
               let entity = world.entity(edge.id),
               let originEntity = world.entity(edge.origin),
               let targetEntity = world.entity(edge.target),
@@ -88,7 +88,7 @@ public struct TraitsToDiagramObjectsSystem: System {
         let glyph = notation.connectorGlyph(for: edge.object,
                                             origin: origin,
                                             target: target,
-                                            in: plane)
+                                            in: composite)
 
         let connector = DiagramConnector(
             originID: originEntity.runtimeID,

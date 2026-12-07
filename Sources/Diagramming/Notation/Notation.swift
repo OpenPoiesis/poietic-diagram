@@ -118,9 +118,9 @@ public final class Notation: Component, Sendable {
         _pictogramLookup[name] ?? defaultPictogram
     }
 
-    public func pictogram(for object: ObjectVersion, in plane: CompositeVersion) -> Pictogram {
+    public func pictogram(for object: ObjectVersion, in composite: CompositeVersion) -> Pictogram {
         let first = pictogramRules.first {
-            $0.match(object, in: plane)
+            $0.match(object, in: composite)
         }
         let name = first?.pictogramName ?? object.type.name
         return pictogram(name)
@@ -135,9 +135,9 @@ public final class Notation: Component, Sendable {
         _connectorGlyphLookup[name] ?? defaultConnectorGlyph
     }
 
-    public func connectorGlyph(for object: ObjectVersion, origin: ObjectVersion, target: ObjectVersion, in plane: CompositeVersion) -> ConnectorGlyph {
+    public func connectorGlyph(for object: ObjectVersion, origin: ObjectVersion, target: ObjectVersion, in composite: CompositeVersion) -> ConnectorGlyph {
         let first = connectorRules.first {
-            $0.match(object.type, origin: origin, target: target, in: plane)
+            $0.match(object.type, origin: origin, target: target, in: composite)
         }
         let name = first?.glyphName ?? object.type.name
         return connectorGlyph(name)
