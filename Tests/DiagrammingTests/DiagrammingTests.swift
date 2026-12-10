@@ -24,9 +24,9 @@ let DiagramTestNotation = Notation(
         self.design = Design(metamodel: Metamodel())
         
         let trans = design.createVersion()
-        let plane = try design.accept(trans)
+        let composite = try design.accept(trans)
         
-        self.world = World(version: plane)
+        self.world = World(version: composite)
         
         // Set up notation
         //        world.setSingleton(DiagramTestNotation)
