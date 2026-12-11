@@ -26,7 +26,7 @@ let DiagramTestNotation = Notation(
         let trans = design.createVersion()
         let composite = try design.accept(trans)
         
-        self.world = World(version: composite)
+        self.world = World(design: design, version: composite)
         
         // Set up notation
         //        world.setSingleton(DiagramTestNotation)
