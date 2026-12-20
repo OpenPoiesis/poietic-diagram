@@ -22,9 +22,10 @@ let DiagramTestNotation = Notation(
     init() throws {
 
         self.design = Design(metamodel: Metamodel())
-        
-        let trans = design.createVersion()
-        let composite = try design.accept(trans)
+        let transaction = design.beginTransaction()
+        let draft = transaction.createComposite()
+        try design.commit(transaction)
+        let composite = design.compositeVersion(draft.id)!
         
         self.world = World(design: design, version: composite)
         
