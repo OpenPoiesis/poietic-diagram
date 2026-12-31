@@ -108,6 +108,20 @@ public final class Notation: Component, Sendable {
         self.pictogramRules = pictogramRules
         self.connectorRules = connectorRules
     }
+    
+    public func scaled(pictogramScale: Double) -> Notation {
+        let pictograms = self.pictograms.map {
+            $0.scaled(pictogramScale)
+        }
+        return Notation(
+            pictograms: pictograms,
+            defaultPictogramName: defaultPictogram.name,
+            connectorGlyphs: self.connectorGlyphs,
+            defaultConnectorGlyphName: self.defaultConnectorGlyph.name,
+            pictogramRules: self.pictogramRules,
+            connectorRules: self.connectorRules
+        )
+    }
 
     /// Get a pictogram by name. If there is no pictogram with given name, then returns default
     /// pictogram.
